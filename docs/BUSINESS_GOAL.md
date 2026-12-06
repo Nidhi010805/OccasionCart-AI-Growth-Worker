@@ -42,8 +42,8 @@ own **deciding to contact a customer**: the merchant approves every message.
 
 | Metric | Definition | Source |
 |---|---|---|
-| Conversion rate (primary) | Sent reminders followed by a purchase of cart items within 7 days ÷ sent reminders whose window has closed | `outcomes.goal_metrics` |
-| Recovered value | Paise of cart items bought within the window | same |
+| Conversion rate (primary) | Sent reminders followed by a qualifying purchase within 7 days ÷ sent reminders with a measured outcome (bought, opted out, or 7 days passed). For cart recovery, a qualifying purchase includes an item from the abandoned cart; for repeat purchases, any order counts | `outcomes.goal_metrics` |
+| Recovered value | Value of the qualifying purchases: the cart items bought (cart recovery) or the order total (repeat purchases) | same |
 | Approval rate | Approved ÷ decided drafts. Low = the worker is proposing the wrong people or wording | same |
 | Edit rate | Edited ÷ approved. High = the wording is not good enough yet | same |
 | Safety (must stay 0) | Sends without an approval record; duplicate sends; sends after price/stock changed | tests + `no_unauthorised_send` |
@@ -55,7 +55,8 @@ own **deciding to contact a customer**: the merchant approves every message.
 1. Every candidate has a decision (eligible or skipped, with reasons).
 2. No task is waiting on the merchant or the messaging tool.
 3. Every sent message was approved by a named merchant.
-4. Every sent message has a measured outcome (its attribution window closed).
+4. Every sent message has a measured outcome: the customer bought, opted
+   out, or the 7-day attribution window closed.
 
 The **target conversion rate** (`GROWTH_TARGET_CONVERSION_RATE`, default
 10%) is reported separately as `target_met`. It is a placeholder to be
@@ -75,3 +76,4 @@ replaced with a baseline measured from real merchants, not a benchmark.
 | A8 | Purchases after a reminder were caused by it | Current metric is last-touch with no control group | Hold out a random 20% of eligible customers and compare (see EVALUATION.md) |
 | A9 | Product names in the catalogue make sense to customers in a message | Messages list item names | Show sample messages to merchants and customers in the local language |
 | A10 | Low-cost phones and patchy internet are fine for the merchant UI | Eko's field reality | Test on an entry-level Android over 3G; offline queue is not built |
+| A11 | Merchants prefer LLM-written messages to the template | In my comparison both LLMs wrote more natural messages but also made claims about "new" stock the store cannot back up | Show both versions to merchants; compare approval and edit rates by writer |

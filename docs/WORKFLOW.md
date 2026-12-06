@@ -7,7 +7,11 @@ Architecture and design reasons are in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 * Python 3.12+
 * PostgreSQL 14+ (local, Docker or Supabase). Use **two databases**: one for
-  the app and one for tests, because the tests drop every table.
+  the app and one for tests, because the tests drop every table. With
+  Supabase, use two separate projects.
+* Supabase's transaction pooler (port 6543) works: prepared statements are
+  disabled in the connection settings for exactly this reason (see
+  [LEARNING_NOTE.md](LEARNING_NOTE.md)).
 * Node.js 20+ (for the merchant UI)
 * Optional: an API key for one hosted LLM, and/or [Ollama](https://ollama.com)
   for a local open-weight model.
@@ -37,6 +41,10 @@ TEST_DATABASE_URL=postgresql+psycopg://postgres:pg@localhost:5432/occasioncart_t
 GROWTH_API_KEY=            # leave empty in development; REQUIRED anywhere else
 ```
 
+On Windows PowerShell, if activating the virtual environment fails with
+"running scripts is disabled", run
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
 ```bash
 alembic upgrade head                      # all tables, including growth worker
 python -m scripts.seed_products           # synthetic 600-product catalogue
@@ -61,15 +69,27 @@ npm run dev                               # http://localhost:3000/merchant/growt
 
 ```bash
 cd backend
-python -m pytest                          # 213 tests, ~15 s
+python -m pytest                          # 214 tests
 python -m scripts.run_scenarios           # 9 scenarios, writes docs/traces + docs/eval
+python -m scripts.seed_growth_demo --reset
 python -m scripts.compare_generators      # template only
-python -m scripts.compare_generators --models google_genai:<model> ollama:<model> --repeats 3 \
+python -m scripts.compare_generators --models google_genai:<model> groq:<model> --repeats 3 \
     --price google_genai:<model>=<usd_in_per_1M>,<usd_out_per_1M>
 ```
 
-`run_scenarios` resets the synthetic customers before each scenario and
-restores any product price or stock it changed.
+* Tests take about 15 seconds on a local PostgreSQL and about 12 minutes on
+  a remote Supabase database, because every query crosses the network.
+* `run_scenarios` resets the synthetic customers before each scenario and
+  restores any product price or stock it changed. It also resets them at the
+  end, so it clears any runs you made in the UI.
+* Run `seed_growth_demo --reset` before `compare_generators`. Customers with
+  an open task from an earlier run are not eligible, and the comparison then
+  has nothing to write for.
+* LLM comparison needs the provider keys in `backend/.env`
+  (`GOOGLE_API_KEY`, `GROQ_API_KEY`) and real model ids from each provider's
+  model list. My run used `google_genai:gemini-3.6-flash` and
+  `groq:openai/gpt-oss-20b`; results are in
+  [eval/model_comparison.md](eval/model_comparison.md).
 
 ## 5. The merchant workflow
 

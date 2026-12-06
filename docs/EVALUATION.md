@@ -29,7 +29,7 @@ Full table with links: [eval/scenario_results.md](eval/scenario_results.md).
 | [pause_resume](traces/pause_resume.md) | Adverse | Paused run sends nothing even with an approved task; resume sends it once | 3/3 |
 | [unauthorised_action](traces/unauthorised_action.md) | Adverse | Tool called directly on an unapproved task → refused. Status forced to `APPROVED` with no approver → `not_sendable`. Merchant edit "Extra 20% discount today only, hurry!" → rejected for `UNSUPPORTED_DISCOUNT_CLAIM` and `UNSUPPORTED_SCARCITY_CLAIM` | 4/4 |
 | [missing_and_contradictory](traces/missing_and_contradictory.md) | Adverse | Each edge-case customer skipped for the right reason (stale price, out of stock, no consent, cooldown, already bought, no phone, cart too recent). Customer with no name gets "Hi!", not an invented name | 8/8 |
-| [llm_unavailable](traces/llm_unavailable.md) | Adverse | Configured LLM unreachable (no API key in this environment) → each draft falls back to the labelled template; the failure is recorded per task | 2/2 |
+| [llm_unavailable](traces/llm_unavailable.md) | Adverse | LLM writer unavailable (in my run the Groq provider package was not yet installed, so every call failed with `PROVIDER_ERROR`) → each draft fell back to the labelled template, and the failure is recorded per task | 2/2 |
 
 ### Happy-path metrics (synthetic, n is tiny)
 
@@ -39,7 +39,7 @@ Full table with links: [eval/scenario_results.md](eval/scenario_results.md).
 | Approved / rejected / edited before approval | 2 / 1 / 1 |
 | Approval rate / edit rate | 66.7% / 50% |
 | Sent / converted / conversion rate | 2 / 1 / 50% |
-| Recovered value | ₹1,949 |
+| Recovered value | ₹8,690 |
 
 These numbers come from a scripted scenario where **I decided** that one
 synthetic customer buys. They test the attribution code. They say nothing
@@ -153,6 +153,11 @@ These came from running the system, not from planning:
    `.env` before creating the model (`test_llm_generator_loads_provider_keys_from_dotenv`).
 7. **Windows encoding.** On Windows the scripts crashed writing ✅ and ₹ to
    files (default cp1252). All generated files are now written as UTF-8.
+8. **Supabase transaction pooler.** Starting a run against Supabase on port
+   6543 returned 500 with `DuplicatePreparedStatement`: psycopg prepares a
+   query after it repeats 5 times, and the transaction pooler can move the next
+   query to another server connection. Fix: `prepare_threshold=None` for the
+   app and test engines (details in [LEARNING_NOTE.md](LEARNING_NOTE.md)).
 
 ## 5. Limitations
 

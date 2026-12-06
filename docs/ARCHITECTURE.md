@@ -47,7 +47,7 @@ flowchart TB
 | `services/growth/eligibility.py` | Who qualifies, and why or why not (11 rules, all evaluated, all reported) | No |
 | `services/growth/context.py` | What is actually known about the customer: profile, purchases, cart with live prices, follow-up history, memory, **data gaps** and **contradictions** | No |
 | `services/growth/llm_generator.py` | Writes the wording of one message from a minimised fact sheet; falls back primary → secondary → template | Yes (optional) |
-| `services/growth/guardrails.py` | Rejects discount/coupon/sale claims, urgency claims, rupee amounts not in the data, empty or over-long text. Applies to LLM output **and** merchant edits | No |
+| `services/growth/guardrails.py` | Rejects discount/coupon/sale claims, urgency claims, rupee amounts not in the data, empty or over-long text. Applies to LLM output **and** merchant edits. Does not yet catch claims about new or latest stock (found in the model comparison) | No |
 | `services/growth/approval.py` | The only code path that makes a task sendable. Row-locked. Records who decided and when | No |
 | `services/growth/worker.py` | State machine: draft → await approval → re-check → send → retry/backoff → done; pause/resume; crash recovery | No |
 | `services/growth/messaging_tool.py` | Simulated provider. Re-checks approval, consent and phone. Idempotency key unique in the DB | No |
@@ -77,8 +77,8 @@ stateDiagram-v2
 
 Labels in short: *drafted* = message written and guardrails passed;
 *data changed* = price, stock, cart status or a purchase changed since
-drafting; *temporary error* = transient failure with attempts left (backoff
-30s, 60s, 120s …); *outcome measured* = CONVERTED, NO_CONVERSION or OPTED_OUT.
+drafting; *temporary error* = transient failure with attempts left (waits
+30 s, then 60 s; after 3 attempts the task is FAILED); *outcome measured* = CONVERTED, NO_CONVERSION or OPTED_OUT.
 
 Why `SENDING` is committed **before** the tool call: if the process dies
 mid-send, startup recovery (`recover_interrupted`) finds the `SENDING` row and
@@ -146,11 +146,19 @@ A local open-weight model through Ollama keeps even that on the machine.
 
 **When deterministic code wins.** In this problem, almost always. The
 template is free, instant, cannot hallucinate and passed 100% of checks.
-An LLM earns its place only if merchants prefer its wording enough to
-approve more messages with fewer edits. That is why the metrics track
-`edit_rate` and `approval_rate` per writer: they are the honest test.
+In my comparison, both LLMs also passed every guardrail and wrote more
+natural messages, but Gemini timed out on 3 of 12 calls and both models
+invited a repeat customer to see "our latest collection" or "what's new",
+which the store has no data for. An LLM earns its place only if merchants
+approve more of its messages with fewer edits. The metrics already record
+the approval rate, the edit rate and which writer drafted each message
+(`generated_by`); breaking the rates down per writer is the next step.
 
 ## 7. Data architecture (one PostgreSQL database)
+
+In my setup the database is PostgreSQL hosted on Supabase, reached through its
+transaction pooler, which is why prepared statements are disabled in the
+connection settings (see [LEARNING_NOTE.md](LEARNING_NOTE.md)).
 
 ```mermaid
 erDiagram

@@ -1,54 +1,67 @@
-# Learning note: "exactly once" is a lie you have to engineer around
-
-> Draft. Replace the `[YOU: …]` parts with your own experience.
+# Learning note: connection poolers and prepared statements
 
 ## The unfamiliar concept
 
-**Idempotent side effects in a resumable worker.** Before this project, I
-thought of "retry on failure" as a simple loop. Sending a message to a real
-person is a side effect that cannot be undone, and a computer cannot know for
-certain whether a call that crashed halfway actually reached the provider.
-Distributed-systems writing calls this the impossibility of *exactly-once
-delivery*. What you can build is *at-least-once delivery* plus
-*deduplication*, which together give *effectively once*.
+Before this assignment, I treated the database URL as one setting: paste it
+into `.env` and the app connects. Running the Growth Worker against Supabase
+taught me there is a **connection pooler** between my app and PostgreSQL, and
+that the kind of pooler changes what the database driver is allowed to do.
 
-[YOU: where did you first read about this? Link the article/doc.]
+Supabase offers two pooler modes:
+
+* **Session mode** (port 5432): my app keeps the same database connection for
+  as long as it is connected.
+* **Transaction mode** (port 6543): after every transaction, the pooler may
+  hand my next query to a *different* database connection, so many clients
+  can share a few connections.
+
+The second concept was **prepared statements**. When psycopg 3 (my PostgreSQL
+driver) sees the same query run several times (5 by default), it asks the
+server to *prepare* it: parse and plan it once, then reuse it by name, such as
+`_pg3_0`. That name belongs to one server connection.
 
 ## What I attempted
 
-1. A retry loop with a counter: send, and if it fails, try again up to 3 times.
-2. Then I listed the crash points one by one:
-   * crash **before** calling the tool → safe to retry;
-   * crash **after** the tool delivered but **before** we saved `SENT` →
-     a naive retry sends a **second** WhatsApp message to a real customer.
+I ran the backend on my laptop against Supabase through the transaction pooler
+(port 6543). The older pages of the app worked. Then I clicked **Start run** on
+the Growth Worker, which checks every customer and runs the same queries for
+each of them.
 
 ## What failed
 
-The simple loop cannot tell those two cases apart. After a restart, the
-database still said "not sent", so the worker would send again. A test that
-simulates "delivered, then crashed" (`test_crash_after_delivery_does_not_resend`)
-makes the problem concrete.
+The request returned `500 Internal Server Error`, and the log showed:
 
-[YOU: did you see this fail for real, or reason it out first?]
+```
+psycopg.errors.DuplicatePreparedStatement: prepared statement "_pg3_0" already exists
+```
+
+It only appeared once a query had repeated enough times to be prepared, which
+is why the rest of the app had seemed fine. psycopg prepared `_pg3_0` on one
+connection, the transaction pooler moved me to another connection, and
+psycopg's bookkeeping no longer matched what the server had. The failure was
+caused by the environment, not by the worker's logic, and the same code had
+passed every test on a direct local PostgreSQL connection.
+
+The interrupted runs also left drafted tasks behind, and the next run skipped
+those customers with `ACTIVE_TASK_EXISTS`. That confused me at first, but it
+showed the duplicate protection working even after a crash.
 
 ## What changed
 
-* The task is set to `SENDING` and **committed before** the tool call, so after a
-  crash we know a send *might* have happened.
-* Each send gets a deterministic key, `task:<id>:send`, stored in a `UNIQUE`
-  column. The tool checks it first: if a delivered message with that key exists,
-  it returns "deduplicated" instead of sending.
-* Even two workers racing cannot both insert. The database rejects the second,
-  and that is treated as a deduplicated send.
-* Startup recovery moves `SENDING` → `RETRYING` and lets the key decide.
+* In `backend/app/core/database.py` I set `prepare_threshold=None` in the
+  connection arguments, so psycopg never prepares statements. The tests'
+  database engine got the same setting.
+* The alternative is the session pooler (port 5432), which keeps one
+  connection per client. Prepared statements work there, but it supports
+  fewer simultaneous clients.
+* After the fix, all 214 tests and 9 evaluation scenarios passed against
+  Supabase from my Windows machine.
 
-The `crash_and_restart` scenario now shows: 2 interrupted tasks, 1
-deduplicated, 1 sent, exactly 2 messages, and a second recovery that does
-nothing.
+## What I took away
 
-## What I'd still like to understand
-
-A real WhatsApp provider does not share my database, so the dedup check would
-need the provider's own idempotency support or a reconciliation step against
-its delivery records. [YOU: does the WhatsApp Business API support idempotency
-keys? Look it up and note the answer here.]
+The same code can be correct on one setup and fail on another, so "it passes
+the tests" depends on *where* the tests run. Before deploying anything for a
+real merchant, I would now ask which connection path the app uses (direct,
+session pooler or transaction pooler) and run at least one test there. This
+matters for Eko's setting too, where connections may be unreliable and
+infrastructure is shared.
