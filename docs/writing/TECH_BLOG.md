@@ -1,101 +1,87 @@
 # The hard part of an AI worker isn't the AI
 
-> **DRAFT. Rewrite this in your own voice before publishing.** Eko asked for
-> a blog that "reflects your actual experience". Every technical fact below is
-> true for this repository and can be checked in the code, tests and traces.
-> The `[YOU: …]` markers are places only you can fill: your own memories,
-> doubts and decisions. Remove this box when done.
+I built OccasionCart for a Razorpay hackathon. It's a shopping app where an AI
+agent turns something like "wedding, ₹10k, something royal" into a cart from a
+real catalogue. When Eko asked me to extend it into an AI worker that helps a
+small seller recover abandoned carts, I thought I would spend most of my time
+on prompts. I spent almost none.
 
-I started with OccasionCart, a shopping app where an AI agent turns
-"wedding, ₹10k, something royal" into a cart from a real catalogue. The new
-task sounded like a small extension: build a worker that helps a small seller
-recover abandoned carts. I expected to spend most of my time on prompts. I
-spent almost none.
+## A reminder is not as simple as it sounds
 
-## What the worker actually has to do
+On paper, a cart reminder is easy: find the carts, write "you forgot
+something", send. Then I started listing what could go wrong. The customer
+never agreed to get messages. Or they got one two days ago. Or they already
+bought the item. The price changed, or the item sold out after the seller
+approved the message. Or the server crashed halfway through sending.
 
-A cart reminder looks trivial: find carts, write "you forgot something", send.
-Then you list what can go wrong. The customer never agreed to messages. They
-were messaged two days ago. They already bought the item. The price changed
-since they saved it. The item sold out. The phone number is missing. The
-seller approved a message at 10 a.m. and the price changed at 11. The server
-crashed halfway through sending.
+Every one of these has a clear right answer, and none of them needs an AI. So
+I split the work: plain code decides who gets a message, when, and whether it
+is still valid. The AI, if I use it at all, only picks the words. The worker
+checks eleven rules for every customer and shows all the reasons someone was
+skipped, not just the first one.
 
-Each of these is a question with a correct answer. None of them needs a
-language model. So the first decision was the division of labour: **code
-decides who, when and whether; the model, if used at all, only chooses
-words.** Eligibility is eleven plain rules, and all of them are evaluated
-(not just the first failure) so the seller can see every reason a customer was
-skipped.
+## It has to be safe to stop
 
-[YOU: when did this click for you? Was there a moment you wanted the LLM to
-"just decide"?]
+The worker waits for a human, so it has to be able to stop at any point and
+continue later. Everything it needs is saved in PostgreSQL: runs, tasks, sent
+messages, a log of every event, and what it remembers about each customer.
 
-## Making it safe to stop
+The tricky case is a crash right after a message is delivered but before the
+worker records it. Retry blindly and the customer gets the same message twice.
+So the task is marked `SENDING` and saved before the send, and every send has
+a unique key in the database. After a restart, the retry hits that key and is
+recorded as a duplicate instead of going out again.
 
-A worker that waits for a human has to be able to stop anywhere: after
-drafting, while waiting for approval, in the middle of sending. I kept every
-piece of state in PostgreSQL. Runs, tasks, sent messages, an append-only event
-log, and per-customer memory are all rows. Nothing needed to resume lives in
-memory.
-
-The subtle case was the crash *between* "the provider delivered the message"
-and "we recorded that it was sent". Retry naively and the customer gets two
-messages. The fix has two parts: mark the task `SENDING` and commit **before**
-calling the tool, and give each send an idempotency key (`task:<id>:send`)
-that is `UNIQUE` in the database. On restart, `SENDING` tasks are retried, and
-the tool recognises the key and records a deduplicated send instead of a
-second message. The `crash_and_restart` scenario proves it: one task
-delivered-but-unrecorded, one mid-send, and after recovery there are exactly
-two messages.
+While testing, two early runs crashed halfway, and the next run skipped those
+customers with `ACTIVE_TASK_EXISTS`. I thought it was broken. It was right:
+nobody gets a second message while one is still waiting for approval.
 
 ## The experiment that failed
 
-My first design treated message generation like any other step: if it
-throws, mark the task `FAILED`. That looked reasonable until I ran the worker
-with an LLM writer whose provider was unreachable (in my test environment the
-API key was missing). Every eligible customer failed. One unavailable
-dependency had turned the whole run into nothing. That is the opposite of
-what a seller needs on a bad-network day.
+Eko asked me to compare at least two AI models. I set up Gemini and an
+open-weight model, GPT-OSS-20B, on Groq, ran my comparison script, and got
+**0% success for both**.
 
-The fix was a fallback chain: primary model, then secondary model, then a
-deterministic template that is always labelled `FALLBACK_TEMPLATE` so a
-template is never passed off as AI. Each hop is recorded (provider error,
-timeout, malformed JSON, or a guardrail violation like an invented "20% off"),
-so the seller can see who wrote each draft and why the others were skipped.
-Now the same scenario drafts all three messages.
+The models were fine. My app reads its own settings from the `.env` file, but
+the Gemini and Groq libraries look for their API keys in the system
+environment, so the keys never reached them. On top of that, my first command
+still had the placeholder model names in it. Once the keys loaded properly and
+I used the real model names, Groq answered all 12 calls and Gemini answered 9,
+with 3 timeouts.
 
-[YOU: how did it feel to see every task fail? What did you try first?]
+Those timeouts showed me why the fallback matters. The worker tries the main
+model, then the second one, and then a simple template. So in the real worker,
+Gemini's three timeouts would have become template messages, and no customer
+would have been missed.
 
-## Measuring instead of claiming
+The comparison also caught something my checks didn't. All the messages
+passed my rules on discounts, urgency and prices, but for one returning
+customer, both models invited them to see "our latest collection" or "what's
+new". The shop has no data about new stock. It's a small thing, but it's
+exactly why the seller approves every message.
 
-The original worker could send but not learn: every follow-up's outcome
-stayed `UNKNOWN`. I added attribution: a sent reminder counts as converted if
-the customer buys an item from that cart within seven days. The run's
-Definition of Done is concrete: every candidate decided, nothing waiting,
-every send approved, every send measured.
+## It worked on my machine, until it didn't
 
-It is also honest about its limits. This is last-touch attribution with no
-control group, so it measures "bought after a reminder", not "bought because
-of it". The next step is a holdout group.
+Everything passed on a local database, then broke twice on my laptop.
+Supabase's connection pooler rejected the driver's prepared statements once
+the worker repeated a query, and Windows crashed while saving reports with
+"₹" and "✅" in them. Neither was a logic bug, but anyone on Windows with
+Supabase would have hit both.
 
 ## What I learned
 
-* Most of "agent engineering" here was **harness engineering**: states,
-  locks, idempotency, retries and recovery. The model is the smallest part.
-* **Write the failure scenarios as runnable code**, not bullet points.
-  `run_scenarios.py` produces a trace for each one, and reading those traces
-  is how I noticed that the template said "1 item … They are still available".
-* An AI coding assistant was useful for review. It ran the existing test suite
-  and found 22 failures in older shopper tests, which I had not noticed,
-  including one real bug: a missing budget was reported as `INTENT_PARSED`
-  instead of `BUDGET_REQUIRED`. [YOU: describe honestly how you used it and
-  what you checked yourself.]
+* Most of the work was not AI. It was making the worker safe: saving its
+  state, avoiding duplicates, retrying, and recovering after a crash.
+* Testing failures as real, runnable scenarios helped a lot. Reading their
+  output is how I found small wording bugs, like "1 item… They are still
+  available".
+* I used Claude a lot for this assignment, and it made me much faster. My job
+  was to run everything on my own setup, report what broke, check every fix,
+  and make sure I could explain each decision myself.
 
-## What I would change next
+## What I'd do next
 
-A holdout group to measure real lift; Hindi and Hinglish messages; a real
-WhatsApp channel behind the same tool interface; and a lighter approval screen
-for entry-level phones. Most of all, I want to watch a real seller use the
-approval queue for a week, because every number in this post comes from eleven
-customers I invented.
+Measure real impact by holding back some customers as a comparison group. Add
+Hindi and Hinglish messages. Add a check for claims about new stock. Connect a
+real WhatsApp channel. Most of all, I want to watch a real seller use this for
+a week, because every number in this post comes from customers I made up.
