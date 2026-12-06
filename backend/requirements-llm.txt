@@ -1,0 +1,4 @@
+# Optional providers for the Growth Worker model comparison.
+# langchain-google-genai (Gemini) is already in requirements.txt.
+langchain-groq      # hosted open-weight models, e.g. groq:llama-3.1-8b-instant
+langchain-ollama    # local open-weight models, e.g. ollama:qwen2.5:3b (no data leaves the machine)

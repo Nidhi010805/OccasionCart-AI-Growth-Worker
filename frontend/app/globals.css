@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f2ef;
+  --surface: #fffaf7;
+  --surface-strong: #ffffff;
+
+  --foreground: #241516;
+  --muted: #79696a;
+
+  --border: #eadfda;
+
+  --brand: #5b0f22;
+  --brand-hover: #74142b;
+  --brand-soft: #f5e8ec;
+
+  --gold: #b88746;
+
+  --success: #2f7d4a;
+  --warning: #a86f18;
+  --danger: #9a263c;
+
+  --shadow-soft:
+    0 10px 40px rgba(77, 35, 44, 0.08);
+
+  --shadow-card:
+    0 16px 45px rgba(65, 32, 39, 0.05);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body {
+  margin: 0;
+
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(184, 135, 70, 0.07),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(91, 15, 34, 0.045),
+      transparent 26%
+    ),
+    var(--background);
+
+  color: var(--foreground);
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+.brand-serif {
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  color: #43111f;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: anywhere;
+}
+
+
+a {
+  color: inherit;
+}
+
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+img {
+  max-width: 100%;
+}
+
+
+::selection {
+  background: var(--brand);
+  color: white;
+}
+
+
+/* ==============================
+   CONTAINER
+============================== */
+
+.oc-container {
+  width: min(
+    1180px,
+    calc(100% - 40px)
+  );
+
+  margin-inline: auto;
+}
+
+
+/* ==============================
+   CARDS
+============================== */
+
+.oc-card {
+  background:
+    rgba(
+      255,
+      250,
+      247,
+      0.92
+    );
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius:
+    var(--radius-lg);
+
+  box-shadow:
+    var(--shadow-soft);
+}
+
+
+/* ==============================
+   PRIMARY BUTTON
+============================== */
+
+.oc-button-primary {
+  min-height: 44px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding:
+    0 18px;
+
+  border: 0;
+
+  border-radius:
+    var(--radius-sm);
+
+  background:
+    linear-gradient(
+      135deg,
+      #701e38,
+      #521326
+    );
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 12px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 9px 22px
+    rgba(
+      91,
+      20,
+      42,
+      0.15
+    );
+
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+
+.oc-button-primary:hover:not(
+    :disabled
+  ) {
+  transform:
+    translateY(-1px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #7b2842,
+      #5b1429
+    );
+
+  box-shadow:
+    0 13px 28px
+    rgba(
+      91,
+      20,
+      42,
+      0.2
+    );
+}
+
+
+.oc-button-primary:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* ==============================
+   SECONDARY BUTTON
+============================== */
+
+.oc-button-secondary {
+  min-height: 42px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding:
+    0 16px;
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius:
+    var(--radius-sm);
+
+  background:
+    var(--surface-strong);
+
+  color:
+    var(--foreground);
+
+  font-size: 11px;
+
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+
+.oc-button-secondary:hover {
+  transform:
+    translateY(-1px);
+
+  border-color:
+    #d8bcc3;
+
+  background:
+    #fff8f8;
+
+  color:
+    var(--brand);
+}
+
+
+/* ==============================
+   CHIP
+============================== */
+
+.oc-chip {
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  gap: 6px;
+
+  padding:
+    7px 11px;
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.74
+    );
+
+  color:
+    var(--muted);
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing:
+    0.02em;
+}
+
+
+/* ==============================
+   FORM ELEMENTS
+============================== */
+
+input,
+textarea,
+select {
+  color:
+    var(--foreground);
+
+  background:
+    var(--surface-strong);
+}
+
+
+textarea::placeholder,
+input::placeholder {
+  color:
+    #aa999d;
+}
+
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline:
+    3px solid
+    rgba(
+      91,
+      15,
+      34,
+      0.15
+    );
+
+  outline-offset: 2px;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (
+  max-width: 700px
+) {
+  .oc-container {
+    width:
+      min(
+        calc(100% - 24px),
+        1180px
+      );
+  }
+
+  body {
+    font-size: 13px;
+  }
+}

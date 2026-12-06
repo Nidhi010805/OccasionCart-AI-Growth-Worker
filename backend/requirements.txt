@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+alembic
+pydantic
+pydantic-settings
+python-dotenv
+python-multipart
+httpx
+razorpay
+email-validator
+langgraph
+langchain
+langchain-google-genai

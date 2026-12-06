@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+*.log
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Alembic
+alembic/*.pyc
+
+# Ruff / mypy caches
+.ruff_cache/
+.mypy_cache/

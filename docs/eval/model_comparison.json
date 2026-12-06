@@ -1,0 +1,457 @@
+{
+  "generated_at": "2026-12-06 09:35 UTC",
+  "summary": [
+    {
+      "generator": "FALLBACK_TEMPLATE",
+      "calls": 4,
+      "success": "100%",
+      "guardrails_pass": "100%",
+      "grounded": "100%",
+      "name_safe": "100%",
+      "p50_ms": 0,
+      "max_ms": 0,
+      "cost": "$0",
+      "privacy": "Local code. No data leaves the server.",
+      "errors": []
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "calls": 12,
+      "success": "75%",
+      "guardrails_pass": "100%",
+      "grounded": "100%",
+      "name_safe": "100%",
+      "p50_ms": 5111,
+      "max_ms": 10088,
+      "cost": "n/a",
+      "privacy": "Third-party API. Receives the minimised fact sheet only (no phone/email/ids).",
+      "errors": [
+        "TIMEOUT after 20.0s"
+      ]
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "calls": 12,
+      "success": "100%",
+      "guardrails_pass": "100%",
+      "grounded": "100%",
+      "name_safe": "100%",
+      "p50_ms": 3817,
+      "max_ms": 8442,
+      "cost": "n/a",
+      "privacy": "Third-party API. Receives the minimised fact sheet only (no phone/email/ids).",
+      "errors": []
+    }
+  ],
+  "samples": [
+    {
+      "generator": "FALLBACK_TEMPLATE",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul! You recently picked 2 items for your wedding plans: White Polki Choker and White Potli Bag. Cart total: ₹8,690. They are still available. Would you like to complete your order?",
+      "latency_ms": 0,
+      "tokens": null,
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "FALLBACK_TEMPLATE",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": true,
+      "text": "Hi Priya! You recently picked 2 items for your festive plans: Maroon Sharara Set and Ivory Belt. Cart total: ₹8,768. They are still available. Would you like to complete your order?",
+      "latency_ms": 0,
+      "tokens": null,
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "FALLBACK_TEMPLATE",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": true,
+      "text": "Hi! You left 1 item in your cart: Silver Box Clutch. Cart total: ₹1,937. It is still available. Would you like to complete your order?",
+      "latency_ms": 0,
+      "tokens": null,
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "FALLBACK_TEMPLATE",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram! It has been a while since your last order (95 days ago). You previously shopped our outfit range. Would you like to take another look?",
+      "latency_ms": 0,
+      "tokens": null,
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul! We noticed you left the White Polki Choker and White Potli Bag in your cart. Your cart total is ₹8,690. Would you like to complete your order?",
+      "latency_ms": 10088,
+      "tokens": {
+        "input": 284,
+        "output": 819
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul! You left the White Polki Choker and White Potli Bag in your cart with a total of ₹8,690. Would you like to complete your order?",
+      "latency_ms": 4194,
+      "tokens": {
+        "input": 284,
+        "output": 866
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul! You left the White Polki Choker and White Potli Bag in your cart, totaling ₹8,690. Would you like to complete your order?",
+      "latency_ms": 6043,
+      "tokens": {
+        "input": 284,
+        "output": 991
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": false,
+      "error": "TIMEOUT after 20.0s"
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": true,
+      "text": "Hi Priya, we noticed you left the Maroon Sharara Set and Ivory Belt in your cart. Your festive items total ₹8,768. Would you like to complete your order?",
+      "latency_ms": 5444,
+      "tokens": {
+        "input": 277,
+        "output": 969
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": false,
+      "error": "TIMEOUT after 20.0s"
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": false,
+      "error": "TIMEOUT after 20.0s"
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": true,
+      "text": "Hi! You left the Silver Box Clutch in your cart. Your total is ₹1,937. Would you like to complete your order?",
+      "latency_ms": 4026,
+      "tokens": {
+        "input": 262,
+        "output": 694
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": true,
+      "text": "Hi! We noticed you left the Silver Box Clutch in your cart, with a total of ₹1,937. Would you like to complete your order?",
+      "latency_ms": 3564,
+      "tokens": {
+        "input": 262,
+        "output": 815
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram! It has been 95 days since your last purchase with us. We hope you enjoyed your past 2 orders of outfits, footwear, and accessories. Would you like to explore our latest collection today?",
+      "latency_ms": 5111,
+      "tokens": {
+        "input": 242,
+        "output": 1011
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram! We hope you enjoyed your past outfit, footwear, and accessory purchases. Would you like to place a new order with us?",
+      "latency_ms": 5038,
+      "tokens": {
+        "input": 242,
+        "output": 996
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    },
+    {
+      "generator": "google_genai:gemini-3.6-flash",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram! It has been 95 days since your last order with us. We hope you enjoyed your past 2 purchases of outfits, footwear, and accessories. Would you like to check out our shop again today?",
+      "latency_ms": 6317,
+      "tokens": {
+        "input": 242,
+        "output": 1014
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul, you left a wedding set with a White Polki Choker and White Potli Bag worth ₹8,690. Both are still in stock at the saved price. Would you like to complete your order?",
+      "latency_ms": 4513,
+      "tokens": {
+        "input": 335,
+        "output": 1270
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul, we noticed you left a wedding set with a White Polki Choker and a White Potli Bag worth ₹8,690. We have kept them ready for you. Would you like to complete your order?",
+      "latency_ms": 1906,
+      "tokens": {
+        "input": 335,
+        "output": 1288
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1001",
+      "ok": true,
+      "text": "Hi Rahul, we noticed you left a wedding set with a White Polki Choker and a White Potli Bag worth ₹8,690 in your cart. All items are in stock at the saved price. Would you like to complete your order?",
+      "latency_ms": 1191,
+      "tokens": {
+        "input": 335,
+        "output": 725
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": true,
+      "text": "Hi Priya, we noticed you left a festive set in your cart: Maroon Sharara Set and Ivory Belt, totaling ₹8,768. All items are still in stock at the saved price. Would you like to complete your order?",
+      "latency_ms": 1539,
+      "tokens": {
+        "input": 324,
+        "output": 1015
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": true,
+      "text": "Hi Priya, your cart has Maroon Sharara Set and Ivory Belt for ₹8,768. Would you like to complete your order?",
+      "latency_ms": 1487,
+      "tokens": {
+        "input": 324,
+        "output": 1049
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1002",
+      "ok": true,
+      "text": "Hi Priya, we saved your festive Maroon Sharara Set and Ivory Belt for you. The total is ₹8,768 and everything is in stock at the saved price. Would you like to complete your order?",
+      "latency_ms": 981,
+      "tokens": {
+        "input": 324,
+        "output": 484
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": true,
+      "text": "Hi! We noticed you left a Silver Box Clutch in your cart for ₹1,937. It's still in stock at the saved price. Would you like to complete your order?",
+      "latency_ms": 3121,
+      "tokens": {
+        "input": 311,
+        "output": 612
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": true,
+      "text": "Hi! Your cart has a Silver Box Clutch costing ₹1,937. Would you like to complete your order?",
+      "latency_ms": 7043,
+      "tokens": {
+        "input": 311,
+        "output": 344
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "RECOVER_ABANDONED_CARTS",
+      "customer": "DEMO-1006",
+      "ok": true,
+      "text": "Hi! You have a Silver Box Clutch in your cart totaling ₹1,937. All items are in stock at the saved price. Would you like to complete your order?",
+      "latency_ms": 5229,
+      "tokens": {
+        "input": 311,
+        "output": 726
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": true
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram, we saw you liked outfits, footwear and accessories. You have purchased twice before and it's been 95 days since your last purchase. Would you like to see what's new?",
+      "latency_ms": 7638,
+      "tokens": {
+        "input": 296,
+        "output": 936
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram, you’ve made 2 orders for outfits, footwear, and accessories. It's been 95 days since your last purchase, and we’d love to help you find something new. Would you like to explore our latest collection?",
+      "latency_ms": 8442,
+      "tokens": {
+        "input": 296,
+        "output": 643
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    },
+    {
+      "generator": "groq:openai/gpt-oss-20b",
+      "goal": "INCREASE_REPEAT_PURCHASES",
+      "customer": "DEMO-1007",
+      "ok": true,
+      "text": "Hi Vikram! Thanks for your 2 past orders of outfits, footwear, and accessories. It's been 95 days since your last purchase. Would you like to explore new styles?",
+      "latency_ms": 8226,
+      "tokens": {
+        "input": 296,
+        "output": 643
+      },
+      "guardrails_ok": true,
+      "violations": [],
+      "name_safe": true,
+      "grounded": null
+    }
+  ]
+}

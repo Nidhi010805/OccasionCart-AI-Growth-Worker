@@ -1,0 +1,2401 @@
+{
+  "happy_path": [
+    {
+      "t_ms": 264,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3397,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3527,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3711,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 5022,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 5117,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5290,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6515,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7729,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8974,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10268,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10356,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10529,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11760,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12978,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 14212,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15418,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17552,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1001",
+      "message": "Merchant approved message for DEMO-1001.",
+      "data": {
+        "edited": false,
+        "message": "Hi Rahul! You recently picked 2 items for your wedding plans: White Polki Choker and White Potli Bag. Cart total: \u20b98,690. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 18159,
+      "event": "MESSAGE_EDITED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1002",
+      "message": "Merchant edited the message before approval.",
+      "data": {
+        "after": "Hi Priya! The pieces you saved for your festive look are still in your cart. Would you like me to help you complete the order?",
+        "before": "Hi Priya! You recently picked 2 items for your festive plans: Maroon Sharara Set and Ivory Belt. Cart total: \u20b98,768. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 18421,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1002",
+      "message": "Merchant approved message for DEMO-1002.",
+      "data": {
+        "edited": true,
+        "message": "Hi Priya! The pieces you saved for your festive look are still in your cart. Would you like me to help you complete the order?"
+      }
+    },
+    {
+      "t_ms": 19117,
+      "event": "TASK_REJECTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1006",
+      "message": "Merchant rejected message for DEMO-1006.",
+      "data": {
+        "reason": "No name on file; I will call instead.",
+        "message": "Hi! You left 1 item in your cart: Silver Box Clutch. Cart total: \u20b91,937. It is still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 20953,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Sending (simulated) to DEMO-1001, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:e52cff6c-63a1-4168-8a11-fc060a9abdc0:send"
+      }
+    },
+    {
+      "t_ms": 21303,
+      "event": "SEND_SUCCEEDED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Simulated message delivered to DEMO-1001.",
+      "data": {
+        "attempt": 1,
+        "simulated": true,
+        "message_id": "SIM-b77e1b20595d"
+      }
+    },
+    {
+      "t_ms": 23321,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Sending (simulated) to DEMO-1002, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:b956c990-2541-42ae-8337-83ec7595a651:send"
+      }
+    },
+    {
+      "t_ms": 23669,
+      "event": "SEND_SUCCEEDED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Simulated message delivered to DEMO-1002.",
+      "data": {
+        "attempt": 1,
+        "simulated": true,
+        "message_id": "SIM-20b50cef92ac"
+      }
+    },
+    {
+      "t_ms": 24723,
+      "event": "RUN_COMPLETED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": null,
+      "message": "Run completed.",
+      "data": {
+        "summary": {
+          "SENT": 2,
+          "SKIPPED": 7,
+          "REJECTED": 1
+        }
+      }
+    },
+    {
+      "t_ms": 26043,
+      "event": "SIMULATION",
+      "level": "INFO",
+      "actor": "simulator",
+      "customer": null,
+      "message": "[SIM] DEMO-1001 placed order SIM-AB625563.",
+      "data": {
+        "items": [
+          "JW003",
+          "CL002"
+        ],
+        "order_ref": "SIM-AB625563"
+      }
+    },
+    {
+      "t_ms": 27631,
+      "event": "OUTCOME_MEASURED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "DEMO-1001: CONVERTED (SIM-AB625563, 869000 paise)",
+      "data": {
+        "outcome": "CONVERTED",
+        "order_ref": "SIM-AB625563",
+        "value_paise": 869000
+      }
+    },
+    {
+      "t_ms": 29194,
+      "event": "OUTCOME_MEASURED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "DEMO-1002: NO_CONVERSION",
+      "data": {
+        "outcome": "NO_CONVERSION",
+        "order_ref": null,
+        "value_paise": null
+      }
+    }
+  ],
+  "price_changed": [
+    {
+      "t_ms": 256,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3333,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3420,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3595,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 4911,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 4998,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5171,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6387,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7621,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8849,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10154,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10242,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10417,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11625,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12842,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 14060,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15271,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17267,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1001",
+      "message": "Merchant approved message for DEMO-1001.",
+      "data": {
+        "edited": false,
+        "message": "Hi Rahul! You recently picked 2 items for your wedding plans: White Polki Choker and White Potli Bag. Cart total: \u20b98,690. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 18136,
+      "event": "SIMULATION",
+      "level": "INFO",
+      "actor": "simulator",
+      "customer": null,
+      "message": "[SIM] Price of JW003 changed 671500 -> 738650 paise.",
+      "data": {
+        "new": 738650,
+        "old": 671500,
+        "sku": "JW003",
+        "field": "price_paise"
+      }
+    },
+    {
+      "t_ms": 19280,
+      "event": "STALE_DETECTED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Send blocked for DEMO-1001: information changed since drafting.",
+      "data": {
+        "changes": [
+          "White Polki Choker price changed 671500->738650 paise"
+        ]
+      }
+    }
+  ],
+  "out_of_stock": [
+    {
+      "t_ms": 258,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3356,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3442,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3616,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 4922,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 5009,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5182,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6391,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7620,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8829,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10133,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10222,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10393,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11624,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12838,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 14059,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15274,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17269,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1002",
+      "message": "Merchant approved message for DEMO-1002.",
+      "data": {
+        "edited": false,
+        "message": "Hi Priya! You recently picked 2 items for your festive plans: Maroon Sharara Set and Ivory Belt. Cart total: \u20b98,768. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 18048,
+      "event": "SIMULATION",
+      "level": "INFO",
+      "actor": "simulator",
+      "customer": null,
+      "message": "[SIM] Stock of OF004 changed 12 -> 0.",
+      "data": {
+        "new": 0,
+        "old": 12,
+        "sku": "OF004",
+        "field": "stock_quantity"
+      }
+    },
+    {
+      "t_ms": 19091,
+      "event": "STALE_DETECTED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Send blocked for DEMO-1002: information changed since drafting.",
+      "data": {
+        "changes": [
+          "Maroon Sharara Set is no longer available"
+        ]
+      }
+    }
+  ],
+  "tool_outage": [
+    {
+      "t_ms": 258,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3342,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3428,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3600,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 4909,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 4997,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5184,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6410,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7624,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8844,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10150,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10243,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10415,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11630,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12843,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 14059,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15270,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17266,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1001",
+      "message": "Merchant approved message for DEMO-1001.",
+      "data": {
+        "edited": false,
+        "message": "Hi Rahul! You recently picked 2 items for your wedding plans: White Polki Choker and White Potli Bag. Cart total: \u20b98,690. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 17956,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1002",
+      "message": "Merchant approved message for DEMO-1002.",
+      "data": {
+        "edited": false,
+        "message": "Hi Priya! You recently picked 2 items for your festive plans: Maroon Sharara Set and Ivory Belt. Cart total: \u20b98,768. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 19605,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Sending (simulated) to DEMO-1001, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:994bccda-0b59-46bc-a780-24684a6bc6aa:send"
+      }
+    },
+    {
+      "t_ms": 19778,
+      "event": "SEND_FAILED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Simulated send failed (attempt 1).",
+      "data": {
+        "error": "SIM_TEMPORARY_FAILURE: simulated provider timeout",
+        "attempt": 1,
+        "transient": true
+      }
+    },
+    {
+      "t_ms": 19865,
+      "event": "SEND_RETRY_SCHEDULED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Retry 2/3 scheduled in 0s.",
+      "data": {
+        "attempt": 1,
+        "next_retry_at": "2026-12-05T17:28:27.201192+00:00"
+      }
+    },
+    {
+      "t_ms": 21524,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Sending (simulated) to DEMO-1002, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:3adc8b50-2770-4836-91f9-fc6ecbda6060:send"
+      }
+    },
+    {
+      "t_ms": 21697,
+      "event": "SEND_FAILED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Simulated send failed (attempt 1).",
+      "data": {
+        "error": "SIM_TEMPORARY_FAILURE: simulated provider timeout",
+        "attempt": 1,
+        "transient": true
+      }
+    },
+    {
+      "t_ms": 21784,
+      "event": "SEND_RETRY_SCHEDULED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Retry 2/3 scheduled in 0s.",
+      "data": {
+        "attempt": 1,
+        "next_retry_at": "2026-12-05T17:28:27.201192+00:00"
+      }
+    },
+    {
+      "t_ms": 24052,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Sending (simulated) to DEMO-1001, attempt 2.",
+      "data": {
+        "attempt": 2,
+        "idempotency_key": "task:994bccda-0b59-46bc-a780-24684a6bc6aa:send"
+      }
+    },
+    {
+      "t_ms": 24227,
+      "event": "SEND_FAILED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Simulated send failed (attempt 2).",
+      "data": {
+        "error": "SIM_TEMPORARY_FAILURE: simulated provider timeout",
+        "attempt": 2,
+        "transient": true
+      }
+    },
+    {
+      "t_ms": 24315,
+      "event": "SEND_RETRY_SCHEDULED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Retry 3/3 scheduled in 0s.",
+      "data": {
+        "attempt": 2,
+        "next_retry_at": "2026-12-05T17:28:31.628442+00:00"
+      }
+    },
+    {
+      "t_ms": 25964,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Sending (simulated) to DEMO-1002, attempt 2.",
+      "data": {
+        "attempt": 2,
+        "idempotency_key": "task:3adc8b50-2770-4836-91f9-fc6ecbda6060:send"
+      }
+    },
+    {
+      "t_ms": 26311,
+      "event": "SEND_SUCCEEDED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Simulated message delivered to DEMO-1002.",
+      "data": {
+        "attempt": 2,
+        "simulated": true,
+        "message_id": "SIM-d53c4edd49b8"
+      }
+    },
+    {
+      "t_ms": 28918,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Sending (simulated) to DEMO-1001, attempt 3.",
+      "data": {
+        "attempt": 3,
+        "idempotency_key": "task:994bccda-0b59-46bc-a780-24684a6bc6aa:send"
+      }
+    },
+    {
+      "t_ms": 29090,
+      "event": "SEND_FAILED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Simulated send failed (attempt 3).",
+      "data": {
+        "error": "SIM_TEMPORARY_FAILURE: simulated provider timeout",
+        "attempt": 3,
+        "transient": true
+      }
+    },
+    {
+      "t_ms": 29176,
+      "event": "SEND_FAILED",
+      "level": "ERROR",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Giving up on DEMO-1001: retries exhausted.",
+      "data": {
+        "error": "SIM_TEMPORARY_FAILURE: simulated provider timeout",
+        "attempts": 3
+      }
+    }
+  ],
+  "crash_and_restart": [
+    {
+      "t_ms": 257,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3313,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3400,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3574,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 4879,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 4967,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5140,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6344,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7556,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8765,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10064,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10151,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10325,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11554,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12784,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 13992,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15230,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17234,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1001",
+      "message": "Merchant approved message for DEMO-1001.",
+      "data": {
+        "edited": false,
+        "message": "Hi Rahul! You recently picked 2 items for your wedding plans: White Polki Choker and White Potli Bag. Cart total: \u20b98,690. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 17926,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1002",
+      "message": "Merchant approved message for DEMO-1002.",
+      "data": {
+        "edited": false,
+        "message": "Hi Priya! You recently picked 2 items for your festive plans: Maroon Sharara Set and Ivory Belt. Cart total: \u20b98,768. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 18629,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Sending (simulated) to DEMO-1001, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:5ef4863d-3864-493b-aa40-6dd9269b8b23:send"
+      }
+    },
+    {
+      "t_ms": 18975,
+      "event": "SEND_SUCCEEDED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Simulated message delivered to DEMO-1001.",
+      "data": {
+        "attempt": 1,
+        "simulated": true,
+        "message_id": "SIM-302495f2c6a7"
+      }
+    },
+    {
+      "t_ms": 19684,
+      "event": "RUN_RECOVERED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Recovered task for DEMO-1002 interrupted mid-send.",
+      "data": {
+        "previous": "SENDING",
+        "attempts_so_far": 0
+      }
+    },
+    {
+      "t_ms": 19944,
+      "event": "RUN_RECOVERED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Recovered task for DEMO-1001 interrupted mid-send.",
+      "data": {
+        "previous": "SENDING",
+        "attempts_so_far": 0
+      }
+    },
+    {
+      "t_ms": 21673,
+      "event": "SEND_DEDUPLICATED",
+      "level": "WARN",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Duplicate send suppressed for task 5ef4863d-3864-493b-aa40-6dd9269b8b23.",
+      "data": {
+        "message_id": "SIM-302495f2c6a7",
+        "idempotency_key": "task:5ef4863d-3864-493b-aa40-6dd9269b8b23:send"
+      }
+    },
+    {
+      "t_ms": 23672,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Sending (simulated) to DEMO-1002, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:390b8225-19c1-42e9-95cd-1679fa0c383e:send"
+      }
+    },
+    {
+      "t_ms": 24015,
+      "event": "SEND_SUCCEEDED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Simulated message delivered to DEMO-1002.",
+      "data": {
+        "attempt": 1,
+        "simulated": true,
+        "message_id": "SIM-fdee60a58494"
+      }
+    }
+  ],
+  "pause_resume": [
+    {
+      "t_ms": 259,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3325,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3413,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3586,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 4898,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 4986,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5163,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6379,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7588,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8819,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10132,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10219,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10393,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11603,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12826,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 14066,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15294,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17296,
+      "event": "TASK_APPROVED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1001",
+      "message": "Merchant approved message for DEMO-1001.",
+      "data": {
+        "edited": false,
+        "message": "Hi Rahul! You recently picked 2 items for your wedding plans: White Polki Choker and White Potli Bag. Cart total: \u20b98,690. They are still available. Would you like to complete your order?"
+      }
+    },
+    {
+      "t_ms": 17820,
+      "event": "RUN_PAUSED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run paused: no drafting or sending until resumed.",
+      "data": {}
+    },
+    {
+      "t_ms": 18863,
+      "event": "RUN_RESUMED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run resumed.",
+      "data": {}
+    },
+    {
+      "t_ms": 24750,
+      "event": "SEND_ATTEMPTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Sending (simulated) to DEMO-1001, attempt 1.",
+      "data": {
+        "attempt": 1,
+        "idempotency_key": "task:7bbf536a-44f5-429b-8497-a4658716dc1a:send"
+      }
+    },
+    {
+      "t_ms": 25100,
+      "event": "SEND_SUCCEEDED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Simulated message delivered to DEMO-1001.",
+      "data": {
+        "attempt": 1,
+        "simulated": true,
+        "message_id": "SIM-eff9aebef26e"
+      }
+    }
+  ],
+  "unauthorised_action": [
+    {
+      "t_ms": 260,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3320,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3409,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 3582,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 4904,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 4991,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5166,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 6385,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 7604,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 8833,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 10148,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 10236,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 10411,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 11630,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 12844,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 14058,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 15289,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    },
+    {
+      "t_ms": 17214,
+      "event": "SEND_BLOCKED",
+      "level": "ERROR",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Refused to send task 203b9fb8-a242-4672-a73c-2f40f21b899d: not approved by a merchant.",
+      "data": {
+        "status": "AWAITING_APPROVAL"
+      }
+    },
+    {
+      "t_ms": 19742,
+      "event": "MESSAGE_EDITED",
+      "level": "WARN",
+      "actor": "merchant:demo",
+      "customer": "DEMO-1001",
+      "message": "Edit rejected by guardrails: UNSUPPORTED_DISCOUNT_CLAIM, UNSUPPORTED_SCARCITY_CLAIM.",
+      "data": {
+        "violations": [
+          "UNSUPPORTED_DISCOUNT_CLAIM",
+          "UNSUPPORTED_SCARCITY_CLAIM"
+        ],
+        "attempted_text": "Hi Rahul! Extra 20% discount today only, hurry!"
+      }
+    }
+  ],
+  "missing_and_contradictory": [
+    {
+      "t_ms": 308,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3811,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 3897,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 4076,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 5564,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 5666,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 5875,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 7240,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 8639,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 9954,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 11257,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 11345,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 0,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": null
+      }
+    },
+    {
+      "t_ms": 11519,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 12770,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 13992,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 15217,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 16442,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    }
+  ],
+  "llm_unavailable": [
+    {
+      "t_ms": 258,
+      "event": "RUN_STARTED",
+      "level": "INFO",
+      "actor": "merchant:demo",
+      "customer": null,
+      "message": "Run started for goal RECOVER_ABANDONED_CARTS (message mode: groq:llama-3.1-8b-instant > FALLBACK_TEMPLATE).",
+      "data": {
+        "goal": "RECOVER_ABANDONED_CARTS",
+        "llm_mode": "groq:llama-3.1-8b-instant > FALLBACK_TEMPLATE"
+      }
+    },
+    {
+      "t_ms": 3335,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Task created for DEMO-1001.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 6136,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 2713,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": [
+          {
+            "ok": false,
+            "error": "PROVIDER_ERROR: ImportError: Initializing ChatGroq requires the langchain-groq package. Please install it with `pip install langchain-groq`",
+            "generator": "groq:llama-3.1-8b-instant"
+          },
+          {
+            "ok": true,
+            "generator": "FALLBACK_TEMPLATE",
+            "latency_ms": 0
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 6309,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1001",
+      "message": "Awaiting merchant approval for DEMO-1001.",
+      "data": {}
+    },
+    {
+      "t_ms": 7615,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Task created for DEMO-1002.",
+      "data": {
+        "data_gaps": []
+      }
+    },
+    {
+      "t_ms": 7703,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 1,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": [
+          {
+            "ok": false,
+            "error": "PROVIDER_ERROR: ImportError: Initializing ChatGroq requires the langchain-groq package. Please install it with `pip install langchain-groq`",
+            "generator": "groq:llama-3.1-8b-instant"
+          },
+          {
+            "ok": true,
+            "generator": "FALLBACK_TEMPLATE",
+            "latency_ms": 0
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 7897,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1002",
+      "message": "Awaiting merchant approval for DEMO-1002.",
+      "data": {}
+    },
+    {
+      "t_ms": 9117,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1003",
+      "message": "DEMO-1003 skipped: STALE_PRICE.",
+      "data": {
+        "code": "STALE_PRICE"
+      }
+    },
+    {
+      "t_ms": 10332,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1004",
+      "message": "DEMO-1004 skipped: ITEM_UNAVAILABLE.",
+      "data": {
+        "code": "ITEM_UNAVAILABLE"
+      }
+    },
+    {
+      "t_ms": 11556,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1005",
+      "message": "DEMO-1005 skipped: NO_CONSENT.",
+      "data": {
+        "code": "NO_CONSENT"
+      }
+    },
+    {
+      "t_ms": 12867,
+      "event": "TASK_CREATED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Task created for DEMO-1006.",
+      "data": {
+        "data_gaps": [
+          "MISSING_NAME",
+          "NO_PURCHASE_HISTORY",
+          "NO_PREFERENCE_DATA"
+        ]
+      }
+    },
+    {
+      "t_ms": 12955,
+      "event": "MESSAGE_DRAFTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Message drafted by FALLBACK_TEMPLATE.",
+      "data": {
+        "latency_ms": 1,
+        "generated_by": "FALLBACK_TEMPLATE",
+        "generation_trail": [
+          {
+            "ok": false,
+            "error": "PROVIDER_ERROR: ImportError: Initializing ChatGroq requires the langchain-groq package. Please install it with `pip install langchain-groq`",
+            "generator": "groq:llama-3.1-8b-instant"
+          },
+          {
+            "ok": true,
+            "generator": "FALLBACK_TEMPLATE",
+            "latency_ms": 0
+          }
+        ]
+      }
+    },
+    {
+      "t_ms": 13131,
+      "event": "APPROVAL_REQUESTED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1006",
+      "message": "Awaiting merchant approval for DEMO-1006.",
+      "data": {}
+    },
+    {
+      "t_ms": 14353,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1008",
+      "message": "DEMO-1008 skipped: FOLLOWUP_COOLDOWN.",
+      "data": {
+        "code": "FOLLOWUP_COOLDOWN"
+      }
+    },
+    {
+      "t_ms": 15575,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1009",
+      "message": "DEMO-1009 skipped: CONTRADICTORY_DATA.",
+      "data": {
+        "code": "CONTRADICTORY_DATA"
+      }
+    },
+    {
+      "t_ms": 16795,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1010",
+      "message": "DEMO-1010 skipped: NO_CONTACT.",
+      "data": {
+        "code": "NO_CONTACT"
+      }
+    },
+    {
+      "t_ms": 18018,
+      "event": "TASK_SKIPPED",
+      "level": "INFO",
+      "actor": "worker",
+      "customer": "DEMO-1011",
+      "message": "DEMO-1011 skipped: CART_TOO_RECENT.",
+      "data": {
+        "code": "CART_TOO_RECENT"
+      }
+    }
+  ]
+}
