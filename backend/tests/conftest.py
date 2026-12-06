@@ -1,4 +1,3 @@
-
 """Shared pytest fixtures.
 
 Tests run against a dedicated PostgreSQL test database.
@@ -41,6 +40,8 @@ if not TEST_DATABASE_URL:
 test_engine = create_engine(
     TEST_DATABASE_URL,
     pool_pre_ping=True,
+    # Supabase's transaction pooler cannot keep prepared statements.
+    connect_args={"prepare_threshold": None},
 )
 
 TestSessionLocal = sessionmaker(
@@ -92,4 +93,3 @@ def client(
             yield test_client
     finally:
         app.dependency_overrides.pop(get_db, None)
-

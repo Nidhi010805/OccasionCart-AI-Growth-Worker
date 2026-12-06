@@ -369,7 +369,7 @@ def write_md(r: Result, trace: list[dict]) -> None:
         msg = (e["message"] or "").replace("|", "\\|")
         lines.append(f"| {e['t_ms']} | `{e['event']}` | {e['level']} | {e['actor']} "
                      f"| {e['customer'] or ''} | {msg} |")
-    (TRACES / f"{r.name}.md").write_text("\n".join(lines) + "\n")
+    (TRACES / f"{r.name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main(selected: list[str]) -> int:
@@ -403,7 +403,9 @@ def main(selected: list[str]) -> int:
         print(f"{'PASS' if r.passed else 'FAIL'}  {name}  "
               f"({sum(ok for _, ok in r.checks)}/{len(r.checks)} checks)")
 
-    (TRACES / "traces.json").write_text(json.dumps(all_traces, indent=2, default=str))
+    (TRACES / "traces.json").write_text(
+        json.dumps(all_traces, indent=2, default=str), encoding="utf-8"
+    )
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = ["# Scenario results", "",
              f"Generated {stamp} by `python -m scripts.run_scenarios`.", "",
@@ -412,7 +414,7 @@ def main(selected: list[str]) -> int:
         lines.append(f"| {r.title} | {r.kind} | {'PASS' if r.passed else 'FAIL'} | "
                      f"{sum(ok for _, ok in r.checks)}/{len(r.checks)} | "
                      f"[{r.name}](../traces/{r.name}.md) |")
-    (EVAL / "scenario_results.md").write_text("\n".join(lines) + "\n")
+    (EVAL / "scenario_results.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     seed_growth_demo.reset(db)
     seed_growth_demo.seed(db)
     db.close()
