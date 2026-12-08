@@ -11,7 +11,7 @@ through a (simulated) WhatsApp tool, and measures whether a purchase followed.
 > data, payment credentials or banking data are used. The messaging provider is
 > simulated.
 
-**Demo video:** VIDEO_LINK_HERE
+**Demo video (4 min):** [Watch on Google Drive](https://drive.google.com/file/d/103ggG_96vz6wBLlE9-_kttaxIdcLJxCh/view?usp=sharing): a full run, merchant approval and rejection, a guardrail block, a price change caught before sending (STALE), and a tool outage with retry.
 
 ![Growth Worker UI](docs/images/growth_worker_ui.png)
 
